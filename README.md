@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Kyven – Pre-Launch Notification System
 
-## Getting Started
+Kyven is an AI-powered study companion currently in development.  
+This project implements the pre-registration system that allows users to:
 
-First, run the development server:
+- 🔔 Pre-register for launch
+- 📲 Receive push notifications when Kyven goes live
+- 💾 Store FCM tokens securely in MongoDB
+- 📢 Send broadcast launch notifications using Firebase Admin
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## 🛠 Tech Stack
+
+- **Next.js (App Router)**
+- **TypeScript**
+- **MongoDB + Mongoose**
+- **Firebase Cloud Messaging (FCM)**
+- **Firebase Admin SDK**
+- **Tailwind CSS**
+
+---
+
+## ⚙️ Features
+
+### ✅ Pre-Registration Flow
+
+1. User clicks **Pre-Register**
+2. Browser requests notification permission
+3. FCM token is generated
+4. Token is saved in MongoDB
+5. Admin can trigger broadcast notification on launch
+
+## 🔐 Environment Variables
+
+Create a `.env.local` file:
+
+```
+MONGODB_URI=
+
+NEXT_PUBLIC_FIREBASE_API_KEY=
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+NEXT_PUBLIC_FIREBASE_APP_ID=
+NEXT_PUBLIC_FIREBASE_VAPID_KEY=
+
+FIREBASE_PROJECT_ID=
+FIREBASE_CLIENT_EMAIL=
+FIREBASE_PRIVATE_KEY=
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+⚠️ Never commit `.env.local` to GitHub.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Running Locally
 
-## Learn More
+```bash
+npm install
+npm run dev
 
-To learn more about Next.js, take a look at the following resources:
+Visit:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+http://localhost:3000
+📢 Sending Launch Notification
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+To broadcast launch message:
 
-## Deploy on Vercel
+Send POST request to:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+/api/notify
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This sends push notification to all saved subscribers.
+
+🔒 Security Notes
+
+Service account keys are stored in environment variables.
+
+key.json should NEVER be committed.
+
+Only Firebase public config is exposed in frontend.
+
+🎯 Future Improvements
+
+Email + push hybrid system
+
+Invalid token auto-cleanup
+
+Admin dashboard UI
+
+Scheduled notifications
+
+Analytics tracking
+
+🧠 About Kyven
+
+Kyven is an AI-powered tutor designed to:
+
+Understand voice queries
+
+Assist learning in real-time
+
+Enhance focus and productivity
+
+More features coming soon 🚀
